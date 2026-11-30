@@ -48,6 +48,12 @@ test('Kalkulačka – výrazy, desetinná čárka, stupně, nebezpečný vstup',
   blizko(V.safeEvalMath('sin(30)'), 0.5);
   assert.ok(Number.isNaN(V.safeEvalMath('alert(1)')));
   assert.ok(Number.isNaN(V.safeEvalMath('(1+2')));
+  // mocnina má přednost před unárním minusem (jako v matematice i na kalkulačkách)
+  assert.equal(V.safeEvalMath('-2^2'), -4);
+  assert.equal(V.safeEvalMath('3*-2^2'), -12);
+  assert.equal(V.safeEvalMath('(-2)^2'), 4);
+  assert.equal(V.safeEvalMath('2^-1'), 0.5);
+  assert.equal(V.safeEvalMath('2^3^2'), 512);
 });
 
 test('Trigonometrie – pravoúhlý trojúhelník 3-4-5', () => {

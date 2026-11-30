@@ -49,7 +49,20 @@ let v = `// VYGENEROVÁNO skriptem scripts/prevzit-ze-skici.mjs – needitovat r
 window.Vypocty = (function () {
   const out = {};
 `;
-v += part('Matematický výraz (utils.js)', fnBlock(utils, '_parseMathExpr') + '\n' + fnBlock(utils, 'safeEvalMath'), '  out.safeEvalMath = safeEvalMath;');
+// Oprava priority: mocnina má přednost před unárním minusem (-2^2 = -4, 3*-2^2 = -12, 2^-1 = 0,5).
+// Starší SKICA počítala (-2)^2 = 4; novější verze už je opravená – pak se nic nemění.
+// Když se kód ve SKICE změní tak, že oprava nesedí, skript spadne.
+function bonaVyraz(src) {
+  if (/Math\.pow\(b, parseUnary\(\)\)/.test(src) && /return parsePower\(\);/.test(src)) return src; // už opraveno ve SKICE
+  const nahradit = (re, za, jmeno) => { if (!re.test(src)) throw new Error('Oprava výrazu nesedí: ' + jmeno); src = src.replace(re, za); };
+  nahradit(/return parseAtom\(\);\n  \}\n/, 'return parsePower();\n  }\n', 'unární minus → mocnina');
+  nahradit(/let b = parseUnary\(\); skip\(\);/, 'let b = parseAtom(); skip();', 'základ mocniny');
+  nahradit(/return Math\.pow\(b, parsePower\(\)\);/, 'return Math.pow(b, parseUnary());', 'exponent');
+  nahradit(/let l = parsePower\(\); skip\(\);/, 'let l = parseUnary(); skip();', 'součin – levá strana');
+  nahradit(/const r = parsePower\(\); l = op === '\*'/, "const r = parseUnary(); l = op === '*'", 'součin – pravá strana');
+  return src;
+}
+v += part('Matematický výraz (utils.js)', bonaVyraz(fnBlock(utils, '_parseMathExpr')) + '\n' + fnBlock(utils, 'safeEvalMath'), '  out.safeEvalMath = safeEvalMath;');
 v += part('Pravoúhlý trojúhelník (trigSolver.js)', strip(read(J('trigSolver.js'))), '  out.solveRightTriangle = solveRightTriangle;');
 v += part('Obecný trojúhelník (triangleSolver.js)', strip(read(J('triangleSolver.js'))), '  out.solveTriangle = solveTriangle;');
 v += part('ISO 286 (iso286.js + iso286Large.js)',

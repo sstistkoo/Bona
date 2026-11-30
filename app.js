@@ -1,6 +1,6 @@
 'use strict';
 
-const VERZE = '0.11.15';
+const VERZE = '0.11.16';
 
 /* ---------- Pomocné funkce ---------- */
 const $ = (id) => document.getElementById(id);

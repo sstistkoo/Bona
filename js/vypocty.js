@@ -88,19 +88,19 @@ function _parseMathExpr(src) {
     skip();
     if (src[pos] === '-') { pos++; return -parseUnary(); }
     if (src[pos] === '+') { pos++; return parseUnary(); }
-    return parseAtom();
+    return parsePower();
   }
 
   function parsePower() {
-    let b = parseUnary(); skip();
-    if (pos < src.length - 1 && src[pos] === '*' && src[pos + 1] === '*') { pos += 2; return Math.pow(b, parsePower()); }
+    let b = parseAtom(); skip();
+    if (pos < src.length - 1 && src[pos] === '*' && src[pos + 1] === '*') { pos += 2; return Math.pow(b, parseUnary()); }
     return b;
   }
 
   function parseTerm() {
-    let l = parsePower(); skip();
+    let l = parseUnary(); skip();
     while (pos < src.length && (src[pos] === '*' || src[pos] === '/') && !(src[pos] === '*' && src[pos + 1] === '*')) {
-      const op = src[pos++]; const r = parsePower(); l = op === '*' ? l * r : l / r; skip();
+      const op = src[pos++]; const r = parseUnary(); l = op === '*' ? l * r : l / r; skip();
     }
     return l;
   }
