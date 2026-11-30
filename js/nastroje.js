@@ -288,7 +288,7 @@
     // Procenta jako na běžné kalkulačce: A + B% = A·(1 + B/100), A − B% = A·(1 − B/100).
     // A je vše před znaménkem až k otevřené závorce. Po × ÷ ^ ( zůstává B% = B/100.
     function procenta(x) {
-      const re = /([+-])(\d+(?:\.\d*)?|\.\d+)%/g;
+      const re = /([+-])(\d+(?:\.\d*)?|\.\d+|\([^()]*\))%/g;              // i 200+(10)%
       let m;
       while ((m = re.exec(x))) {
         const i = m.index;
@@ -315,6 +315,8 @@
       if (chybi > 0) x += ')'.repeat(chybi);
       return x;
     }
+    // 15 platných číslic: schová chyby typu 0,1+0,2 = 0,30000000000000004, ale malá čísla (1e-11) nezaokrouhlí na 0
+    const zaokr = (v) => Number(v.toPrecision(15)) || 0;
     const deleniNulou = (v) => /\/0+(?:\.0*)?(?![\d.])/.test(prep(v));
     // Rozložení jako běžná kalkulačka; f(x) rozbalí řadu vědeckých funkcí
     const keys = [
@@ -338,7 +340,7 @@
     kop.addEventListener('click', () => {
       const s = inEl.value.trim();
       const v = s ? ev(prep(s)) : NaN;
-      const t = Number.isFinite(v) ? String(parseFloat(v.toFixed(10))) : s;
+      const t = Number.isFinite(v) ? String(zaokr(v)) : s;
       if (!t || !navigator.clipboard) return;
       navigator.clipboard.writeText(t).then(() => { kop.textContent = '✓'; setTimeout(() => (kop.textContent = '📋'), 1200); });
     });
@@ -353,13 +355,13 @@
       const s = inEl.value.trim();
       if (!s) { resEl.innerHTML = '&nbsp;'; return; }
       const v = ev(prep(s));
-      resEl.textContent = Number.isFinite(v) ? '= ' + parseFloat(v.toFixed(10)) : ' ';
+      resEl.textContent = Number.isFinite(v) ? '= ' + zaokr(v) : ' ';
     }
     function rovnase() {
       const s = inEl.value.trim(); if (!s) return;
       const v = ev(prep(s));
       if (!Number.isFinite(v)) { resEl.textContent = deleniNulou(s) ? 'Dělení nulou' : 'Chyba ve výrazu'; return; }
-      const x = parseFloat(v.toFixed(10));
+      const x = zaokr(v);
       hist.push({ e: s, v: x }); hist = hist.slice(-50); save('calcHist', hist);
       ans = x; inEl.value = String(x); resEl.innerHTML = '&nbsp;'; kresliHist();
       hotovo = true;
@@ -382,6 +384,15 @@
       inEl.setSelectionRange(a, konec);
       vloz(t);
     }
+    // ⌫ maže znak před kurzorem (nebo označený text), ne vždy poslední znak
+    function smazZnak() {
+      const v = inEl.value;
+      let a = inEl.selectionStart ?? v.length;
+      const b = inEl.selectionEnd ?? a;
+      if (a === b) { if (a === 0) return; a--; }
+      inEl.value = v.slice(0, a) + v.slice(b);
+      inEl.setSelectionRange(a, a);
+    }
     function vloz(t) {
       const a = inEl.selectionStart ?? inEl.value.length, b = inEl.selectionEnd ?? a;
       inEl.value = inEl.value.slice(0, a) + t + inEl.value.slice(b);
@@ -392,7 +403,7 @@
       const k = b.dataset.k;
       if (k === '=') rovnase();
       else if (k === 'C') { inEl.value = ''; hotovo = false; nahled(); }
-      else if (k === '⌫') { inEl.value = inEl.value.slice(0, -1); hotovo = false; nahled(); }
+      else if (k === '⌫') { smazZnak(); hotovo = false; nahled(); }
       else if (k === 'f(x)') { sci = !sci; save('calcSci', sci); ukazSci(); }
       else if (['+', '−', '×', '÷', '^'].includes(k)) { novyPoVysledku(k); vlozZnamenko(k); }
       else { novyPoVysledku(k); vloz(k); }

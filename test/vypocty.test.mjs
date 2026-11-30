@@ -126,4 +126,5 @@ test('kalkulačka – procenta jako na běžné kalkulačce', async () => {
   const p = (s) => V.safeEvalMath(procenta(s).replace(/(\d+(?:\.\d*)?|\.\d+)%/g, '($1/100)'));
   blizko(p('200+10%'), 220); blizko(p('200-10%'), 180); blizko(p('200*10%'), 20);
   blizko(p('200/10%'), 2000); blizko(p('3*(200+10%)'), 660); blizko(p('5*-10%'), -0.5);
+  blizko(p('200+(10)%'), 220); blizko(p('200-(5+5)%'), 180);
 });
