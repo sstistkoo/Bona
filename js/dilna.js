@@ -75,7 +75,7 @@
     segTabs('rz', '__none', (t) => { mode = t; document.querySelectorAll('[data-rzs]').forEach((e) => (e.hidden = e.dataset.rzs !== mode)); calc(); });
     const chipsEl = $('rz-chips');
     const kresliChips = () => {
-      chipsEl.innerHTML = [0.4, 0.8, 1.2, 1.6, 2.4, 3.2, 4, 6].map((v) => `<button type="button" class="chip${$('rz-r').value.trim() === String(v) ? ' active' : ''}" data-v="${v}">rε ${v}</button>`).join('');
+      chipsEl.innerHTML = [0.4, 0.8, 1.2, 1.6, 2.4, 3.2, 4, 6].map((v) => `<button type="button" class="chip${val('rz-r') === v ? ' active' : ''}" data-v="${v}">rε ${v}</button>`).join('');
     };
     chipsEl.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { $('rz-r').value = b.dataset.v; calc(); } });
 

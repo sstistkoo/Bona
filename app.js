@@ -1,6 +1,6 @@
 'use strict';
 
-const VERZE = '0.11.14';
+const VERZE = '0.11.15';
 
 /* ---------- Pomocné funkce ---------- */
 const $ = (id) => document.getElementById(id);
@@ -470,7 +470,9 @@ const VYCHOZI_SEZNAM = [
   'Kontrola měřidel (kalibrace)',
   'Úklid třísek z pracovního prostoru',
 ];
-let seznam = store.get('seznam', VYCHOZI_SEZNAM.map((t) => ({ t, ok: false })));
+let seznam = store.get('seznam', null);
+// poškozená data (např. ze zálohy) by shodila celý zbytek app.js
+if (!Array.isArray(seznam)) seznam = VYCHOZI_SEZNAM.map((t) => ({ t, ok: false }));
 
 function vykresliSeznam() {
   $('s-seznam').innerHTML = seznam.map((p, i) =>
@@ -565,7 +567,7 @@ $('zal-soubor').addEventListener('change', async (e) => {
   if (!f) return;
   try {
     const z = JSON.parse(await f.text());
-    if (z?.aplikace !== 'bona' || typeof z.data !== 'object') throw new Error('Tohle není záloha aplikace Bona.');
+    if (z?.aplikace !== 'bona' || !z.data || typeof z.data !== 'object') throw new Error('Tohle není záloha aplikace Bona.');
     const klice = Object.keys(z.data).filter((k) => k.startsWith('bona.') && !ZAL_VYNECHAT.has(k) && typeof z.data[k] === 'string');
     const kdy = z.datum ? new Date(z.datum).toLocaleString('cs-CZ') : '?';
     if (!confirm(`Obnovit zálohu z ${kdy} (${klice.length} položek)?\nSoučasné poznámky a nastavení se nahradí.`)) return;

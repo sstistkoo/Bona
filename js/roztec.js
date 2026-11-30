@@ -81,7 +81,7 @@
     s += ln(P + rh - 2, my, C.x + RO, my, 'rdz-tape') + ln(C.x + RI, my, P - rh + 2, my, 'rdz-tape');
     s += t(C.x + RO + 4, my + 4, 'ven', 'sk-legend', 'start') + t(C.x + RI - 4, my + 4, 'dovnitř', 'sk-legend', 'end');
     s += t(C.x, C.y - RO + 18, 'Ø ' + (oz && oz.out ? f(oz.out) : '?') + ' vnější', oz && oz.out ? 'sk-calc' : 'sk-empty');
-    s += t(C.x, C.y + 26, 'Ø ' + (oz && oz.in ? f(oz.in) : '?') + ' vnitřní', oz && oz.in ? 'sk-calc' : 'sk-empty');
+    s += t(C.x, C.y + 26, 'Ø ' + (oz && oz.in > 0 ? f(oz.in) : '?') + ' vnitřní', oz && oz.in > 0 ? 'sk-calc' : 'sk-empty');
     $('rdz-svg').innerHTML = s;
   }
 
