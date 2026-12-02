@@ -81,7 +81,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 - Seřizování: kde je podpěrka 97,7, význam „upínání −10/+10 od skutečné“.
 - Korekce: které pole je „druhá geometrie“, platí −0,01 vždy, nebo je to příklad? Opotřebení vrtáku přímo v seznamu zásobníku?
 
-- Smykadlo: která z kláves T+ / T− uvolňuje a která upíná (obrazovka: „−“ = otevřený, „+“ = zavřený)? JOG a pořadí (JOG → C3 → Menu Select) potvrzeno; C3: rychlost klávesami 1–10000 vlevo, natáčení + / − vpravo.
+- Smykadlo: funkce T+ / T− (uvolnit / upnout) autor záměrně nechal bez určení – nedefinovat.
 
 ## Pravidla pro zápis poznámek
 - Přepisovat věrně, nic si nedomýšlet; nejasné buď zeptat, nebo označit.

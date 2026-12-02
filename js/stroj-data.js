@@ -30,9 +30,7 @@ window.STROJ_POZNAMKY = {
         '5. Stisknout softklávesu Ručně – otevře se okno se stavy (Suport vlevo: Měřicí sonda obrobku, Indexování vřetene CM3, Indexování osy BM1, Nosič nástroje…).',
         '6. Kurzorem najet na řádek Nosič nástroje.',
         '7. Klávesami T+ a T− se nástroj uvolňuje a upíná.',
-        '',
-        'Na obrazovce u Nosiče nástroje: sloupec „−“ = otevřený, sloupec „+“ = zavřený (modře orámovaný = aktuální stav).',
-        'Která z kláves T+ / T− uvolňuje a která upíná, zatím není ověřeno.',
+
       ].join('\n'),
       f: ['smykadlo-panel-c3.jpg', 'smykadlo-menu-select.jpg', 'smykadlo-rucne-nosic.jpg', 'smykadlo-t-plus-minus.jpg'],
     },
