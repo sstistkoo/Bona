@@ -34,6 +34,16 @@ window.STROJ_POZNAMKY = {
       ].join('\n'),
       f: ['smykadlo-panel-c3.jpg', 'smykadlo-menu-select.jpg', 'smykadlo-rucne-nosic.jpg', 'smykadlo-t-plus-minus.jpg'],
     },
+    {
+      t: 'Zajetí nástroje do výměníku (P zásobník nástrojů)',
+      p: [
+        '1. Režim JOG, MENU SELECT → „>“ → Ručně (stejně jako u uvolnění nástroje).',
+        '2. Softklávesa P zásobník nástrojů – otevře se okno Zásobník nástrojů vpravo.',
+        '3. Kurzorem najet na řádek Výměník nástrojů: Lineární jednotka.',
+        '4. Klávesou T+ zajíždí nástroj do výměníku.',
+      ].join('\n'),
+      f: ['smykadlo-p-zasobnik.jpg', 'smykadlo-t-plus-minus.jpg'],
+    },
   ],
   mda: [
     {
