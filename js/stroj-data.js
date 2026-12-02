@@ -20,11 +20,13 @@ window.STROJ_POZNAMKY = {
     {
       t: 'Uvolnění a upnutí nástroje',
       p: [
-        '1. Stisknout MENU SELECT.',
-        '2. Stisknout klávesu se šipkou doprava „>“ (nad MENU SELECT).',
-        '3. Stisknout softklávesu Ručně – otevře se okno se stavy (Suport vlevo: Měřicí sonda obrobku, Indexování vřetene CM3, Indexování osy BM1, Nosič nástroje…).',
-        '4. Kurzorem najet na řádek Nosič nástroje.',
-        '5. Klávesami T+ a T− se nástroj uvolňuje a upíná.',
+        '1. Navolit režim JOG (jinak hláška „Pracovní režim JOG není navolen“).',
+        '2. Přes C3 natočit nástroj na úhel 0.',
+        '3. Stisknout MENU SELECT.',
+        '4. Stisknout klávesu se šipkou doprava „>“ (nad MENU SELECT).',
+        '5. Stisknout softklávesu Ručně – otevře se okno se stavy (Suport vlevo: Měřicí sonda obrobku, Indexování vřetene CM3, Indexování osy BM1, Nosič nástroje…).',
+        '6. Kurzorem najet na řádek Nosič nástroje.',
+        '7. Klávesami T+ a T− se nástroj uvolňuje a upíná.',
         '',
         'Na obrazovce u Nosiče nástroje: sloupec „−“ = otevřený, sloupec „+“ = zavřený (modře orámovaný = aktuální stav).',
       ].join('\n'),

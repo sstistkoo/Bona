@@ -37,7 +37,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 | Poruchy | 4 poznámky (manipulátor nejede → NZ, požadavek na údržbu IWI/IFS, filtry, sonda K1) |
 | Manipulátor | 10 poznámek (+ seřizovací režim; doplněno z manuálu LK4) (volant, linka, pozice, bezpečnost, M2 ruční/automat, převoz) |
 | MDA | 3 poznámky (OSTORE2, základy MDA, RELEASE/GET/GETD) |
-| Smykadlo | 1 poznámka (uvolnění/upnutí nástroje: Menu Select → > → Ručně → Nosič nástroje → T+/T−) |
+| Smykadlo | 1 poznámka (uvolnění/upnutí nástroje: JOG → C3 na úhel 0 → Menu Select → > → Ručně → Nosič nástroje → T+/T−) |
 | Nová zakázka | 4 skupiny hotové |
 
 ## Funkce přidané navíc
@@ -81,7 +81,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 - Seřizování: kde je podpěrka 97,7, význam „upínání −10/+10 od skutečné“.
 - Korekce: které pole je „druhá geometrie“, platí −0,01 vždy, nebo je to příklad? Opotřebení vrtáku přímo v seznamu zásobníku?
 
-- Smykadlo: která z kláves T+ / T− uvolňuje a která upíná (obrazovka: „−“ = otevřený, „+“ = zavřený)? Musí být režim JOG (na fotce hláška „Pracovní režim JOG není navolen“)?
+- Smykadlo: která z kláves T+ / T− uvolňuje a která upíná (obrazovka: „−“ = otevřený, „+“ = zavřený)? JOG potvrzen. Pořadí JOG / C3 na 0 před Menu Select – ověřit.
 
 ## Pravidla pro zápis poznámek
 - Přepisovat věrně, nic si nedomýšlet; nejasné buď zeptat, nebo označit.
