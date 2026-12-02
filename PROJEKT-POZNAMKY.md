@@ -36,7 +36,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 | Korekce | 5 poznámek (+ spodní rádius díry W_SPRAD1) |
 | Poruchy | 4 poznámky (manipulátor nejede → NZ, požadavek na údržbu IWI/IFS, filtry, sonda K1) |
 | Manipulátor | 10 poznámek (+ seřizovací režim; doplněno z manuálu LK4) (volant, linka, pozice, bezpečnost, M2 ruční/automat, převoz) |
-| MDA | 3 poznámky (OSTORE2, základy MDA, RELEASE/GET/GETD) |
+| MDA | 5 poznámek (OSTORE2, základy MDA, RELEASE/GET/GETD, otáčky M3=3 S3=3000, výměna nástroje L6("název")) |
 | Smykadlo | 2 poznámky (zajetí nástroje do výměníku – P zásobník, T+; uvolnění/upnutí nástroje: JOG → C3 na úhel 0 → Menu Select → > → Ručně → Nosič nástroje → T+/T−) |
 | Nová zakázka | 4 skupiny hotové |
 

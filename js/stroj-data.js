@@ -96,6 +96,33 @@ window.STROJ_POZNAMKY = {
       ].join('\n'),
       f: ['mda-ostore2.jpg'],
     },
+    {
+      t: 'Spuštění otáček (M3=3 S3=3000)',
+      p: [
+        'V MDA (SYF\\OSTORE1.SYF) zapsat:',
+        '',
+        'M3=3 S3=3000',
+        '',
+        'a spustit NC Start.',
+        '',
+        'Význam: M3=3 – vřeteno 3 vpravo, S3=3000 – vřeteno 3, 3000 ot/min (podle dokumentace Sinumerik, stejně jako M1=3 S1=80 u OSTORE2).',
+      ].join('\n'),
+      f: ['mda-otacky.jpg'],
+    },
+    {
+      t: 'Výměna nástroje – L6("název")',
+      p: [
+        'V MDA (SYF\\OSTORE1.SYF) zapsat:',
+        '',
+        'L6("VRTAK22")',
+        '',
+        'a spustit NC Start.',
+        '',
+        'L6 = výměna nástroje, v uvozovkách název nástroje (VRTAK22 je příklad – napsat název potřebného nástroje).',
+        'Po výměně je nástroj vidět vpravo v okně Nástroj (aktivní i předvolený).',
+      ].join('\n'),
+      f: ['mda-vymena-nastroje.jpg'],
+    },
   ],
   sonda: [
     {
