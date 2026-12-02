@@ -42,6 +42,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 
 ## Funkce přidané navíc
 - Přihlašovací brána `js/heslo.js` (SHA-256 otisky v kódu, heslo se pamatuje v telefonu). Dvě hesla: jedno = bez fotek (třída `bez-fotek`, `window.BONA_BEZ_FOTEK` – fotky se nevykreslí ani nestáhnou), druhé = s fotkami. Odhlásit v Poznámkách. Není to skutečná ochrana – repozitář i web jsou veřejné a fotky v `img/` jsou dostupné přímo přes adresu (autor o tom ví a zvolil to tak).
+- **Prohlížeč fotek** (`js/foto.js`, 2. 12. 2026): klepnutí na fotku (Stroj, Nová zakázka) → celá obrazovka, přiblížení prsty / dvojklepnutím / kolečkem, listování tažením do stran nebo ‹ ›, zavření ✕, tažením dolů, Esc nebo Zpět (history.pushState).
 - Fotky u poznámek: `img/` + pole `f` u poznámky (zmenšit na 1000 px, JPEG ~72). Service worker je předem nestahuje (kvůli režimu bez fotek) – uloží se pro offline, až když se zobrazí.
 - Záloha dat (sekce Poznámky): export/import všech klíčů `bona.*` do JSON, kromě `bona.pristup`. Před obnovou se uloží kopie (`bonaPredObnovou`) → tlačítko „Vrátit stav před obnovou“. Po 14 dnech bez zálohy lišta s připomenutím („Později“ = +3 dny).
 - Pojistky proti ztrátě dat: `window.hlidejText` (app.js) u poznámek – při smazání víc než poloviny textu tlačítko „Vrátit smazaný text“; Směna má „Obnovit smazané body“.
