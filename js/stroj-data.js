@@ -21,7 +21,10 @@ window.STROJ_POZNAMKY = {
       t: 'Uvolnění a upnutí nástroje',
       p: [
         '1. Navolit režim JOG (jinak hláška „Pracovní režim JOG není navolen“).',
-        '2. Přes C3 natočit nástroj na úhel 0.',
+        '2. Přes C3 natočit nástroj na úhel 0:',
+        '   • stisknout C3,',
+        '   • vlevo navolit rychlost natočení – klávesy se šipkou doprava a čísly 1, 10, 100, 1000, 10000,',
+        '   • klávesami + a − vpravo nástroj natočit.',
         '3. Stisknout MENU SELECT.',
         '4. Stisknout klávesu se šipkou doprava „>“ (nad MENU SELECT).',
         '5. Stisknout softklávesu Ručně – otevře se okno se stavy (Suport vlevo: Měřicí sonda obrobku, Indexování vřetene CM3, Indexování osy BM1, Nosič nástroje…).',
@@ -30,7 +33,7 @@ window.STROJ_POZNAMKY = {
         '',
         'Na obrazovce u Nosiče nástroje: sloupec „−“ = otevřený, sloupec „+“ = zavřený (modře orámovaný = aktuální stav).',
       ].join('\n'),
-      f: ['smykadlo-menu-select.jpg', 'smykadlo-rucne-nosic.jpg', 'smykadlo-t-plus-minus.jpg'],
+      f: ['smykadlo-panel-c3.jpg', 'smykadlo-menu-select.jpg', 'smykadlo-rucne-nosic.jpg', 'smykadlo-t-plus-minus.jpg'],
     },
   ],
   mda: [
