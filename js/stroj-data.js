@@ -41,6 +41,8 @@ window.STROJ_POZNAMKY = {
         '2. Softklávesa P zásobník nástrojů – otevře se okno Zásobník nástrojů vpravo.',
         '3. Kurzorem najet na třetí řádek Výměník nástrojů: Lineární jednotka (ten řádek je v okně 4×; u třetího je vpravo čekací pozice stroje).',
         '4. Klávesou T+ zajíždí nástroj do výměníku.',
+        '',
+        'Poznámka: nástroj tím zajíždí do zásobníku nástrojů.',
       ].join('\n'),
       f: ['smykadlo-p-zasobnik.jpg', 'smykadlo-t-plus-minus.jpg'],
     },
