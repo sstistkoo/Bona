@@ -9,7 +9,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 
 ## Struktura aplikace
 - `index.html`, `app.js`, `style.css`, `sw.js` (service worker, network-first s limitem 4 s – pak uložená kopie), `js/*.js`
-- **Stroj** (`js/stroj-data.js` + `js/stroj.js`): kategorie Sonda, Nástroje, Reset, Korekce, Poruchy, Manipulátor. Poznámky jsou `{t, p}`, `p` = víceřádkový text.
+- **Stroj** (`js/stroj-data.js` + `js/stroj.js`): kategorie Sonda, Nástroje, Reset, Korekce, Poruchy, Manipulátor, MDA, Smykadlo. Poznámky jsou `{t, p}`, `p` = víceřádkový text.
 - **Nová zakázka** (`js/zakazka.js`): checklist, výchozí kroky v kódu (`VYCHOZI`), v localStorage jen odškrtnutí a smazané položky (pole „Přidat do skupiny“ autor nechtěl – doplňky jdou do poznámky).
   - Stroje (`PAR`, `ZAKLAD` = CHES4) s hodnotami: rozteč PARAMDER, konus/posuvy DIRAHOT1 / W_OTVHO1, rádius, Ra, podpěrky VAR_DEF, upnutí ±10, Zero_Offset, Chuck_Stat, OP_Step. Tlačítko nahoře ukazuje vybraný stroj, rozbalí stroje + ＋.
   - Hodnoty se ukazují u bodů seznamu (`HODNOTY_U_BODU`) a v textech postupu přes `{klic}` (`{stroj}` = název).
@@ -37,6 +37,7 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 | Poruchy | 4 poznámky (manipulátor nejede → NZ, požadavek na údržbu IWI/IFS, filtry, sonda K1) |
 | Manipulátor | 10 poznámek (+ seřizovací režim; doplněno z manuálu LK4) (volant, linka, pozice, bezpečnost, M2 ruční/automat, převoz) |
 | MDA | 3 poznámky (OSTORE2, základy MDA, RELEASE/GET/GETD) |
+| Smykadlo | 1 poznámka (uvolnění/upnutí nástroje: Menu Select → > → Ručně → Nosič nástroje → T+/T−) |
 | Nová zakázka | 4 skupiny hotové |
 
 ## Funkce přidané navíc
@@ -79,6 +80,8 @@ Interní přehled pro tvorbu aplikace (pro Clauda i autora). Není to obsah apli
 - Přesný zápis proměnných (Name_OF_Workpiece, OP_Step, Zero_Offset, Chuck_Stat…).
 - Seřizování: kde je podpěrka 97,7, význam „upínání −10/+10 od skutečné“.
 - Korekce: které pole je „druhá geometrie“, platí −0,01 vždy, nebo je to příklad? Opotřebení vrtáku přímo v seznamu zásobníku?
+
+- Smykadlo: která z kláves T+ / T− uvolňuje a která upíná (obrazovka: „−“ = otevřený, „+“ = zavřený)? Musí být režim JOG (na fotce hláška „Pracovní režim JOG není navolen“)?
 
 ## Pravidla pro zápis poznámek
 - Přepisovat věrně, nic si nedomýšlet; nejasné buď zeptat, nebo označit.

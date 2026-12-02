@@ -12,9 +12,25 @@ window.STROJ_KAT = [
   { id: 'poruchy', nazev: 'Poruchy', ikona: '⚠️', popis: 'Poruchy, alarmy a jak je řešit' },
   { id: 'manipulator', nazev: 'Manipulátor', ikona: '🦾', popis: 'Manipulátor – zakládání a odebírání kol' },
   { id: 'mda', nazev: 'MDA', ikona: '⌨️', popis: 'Programy pro ruční režim (MDA)' },
+  { id: 'smykadlo', nazev: 'Smykadlo', ikona: '↕️', popis: 'Ruční ovládání smykadla v Sinumeriku' },
 ];
 
 window.STROJ_POZNAMKY = {
+  smykadlo: [
+    {
+      t: 'Uvolnění a upnutí nástroje',
+      p: [
+        '1. Stisknout MENU SELECT.',
+        '2. Stisknout klávesu se šipkou doprava „>“ (nad MENU SELECT).',
+        '3. Stisknout softklávesu Ručně – otevře se okno se stavy (Suport vlevo: Měřicí sonda obrobku, Indexování vřetene CM3, Indexování osy BM1, Nosič nástroje…).',
+        '4. Kurzorem najet na řádek Nosič nástroje.',
+        '5. Klávesami T+ a T− se nástroj uvolňuje a upíná.',
+        '',
+        'Na obrazovce u Nosiče nástroje: sloupec „−“ = otevřený, sloupec „+“ = zavřený (modře orámovaný = aktuální stav).',
+      ].join('\n'),
+      f: ['smykadlo-menu-select.jpg', 'smykadlo-rucne-nosic.jpg', 'smykadlo-t-plus-minus.jpg'],
+    },
+  ],
   mda: [
     {
       t: 'MDA – základy (Sinumerik 840D)',
