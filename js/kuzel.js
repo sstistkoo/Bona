@@ -24,7 +24,7 @@
   let kind = 'hole', bigSide = 'B';
   let cform = 'ratio';                            // ve kterém poli je ručně zadaná kuželovitost
   let order = [];                                  // ručně zadané veličiny z SOLVE (nejnovější na konci)
-  let geo = null, lastText = '', lastNc = '';
+  let geo = null, lastText = '', lastNc = '', lKnown = false;   // lKnown: L je známá (jinak náčrt s náhradní 200)
   const hooks = [];                                // posluchači přepočtu (js/kuzel-r.js – přechod R)
   const fieldOf = (k) => $(k === 'C' ? CF[cform] : k);
   const cFields = () => Object.values(CF).map((id) => $(id));
@@ -123,7 +123,10 @@
       if (t && !t.error) {
         $('es').value = trim0(t.es); $('ei').value = trim0(t.ei);
         $('es').classList.add('computed'); $('ei').classList.add('computed');
-        $('iso-info').textContent = `${isoCode} pro Ø${trim0(dim)}: ${T.fmtDev(t.es, t.ei)} mm`;
+        const shaftCode = /^[a-z]/.test(isoCode), holeCode = /^[A-Z]/.test(isoCode);
+        const mix = kind === 'hole' && shaftCode ? ' – pozor: malé písmeno je tolerance hřídele, díra má velké (H7)'
+          : kind === 'shaft' && holeCode ? ' – pozor: velké písmeno je tolerance díry, čep má malé (h6)' : '';
+        $('iso-info').textContent = `${isoCode} pro Ø${trim0(dim)}: ${T.fmtDev(t.es, t.ei)} mm${mix}`;
       } else {
         $('iso-info').textContent = t && t.error ? t.error : 'ISO tolerance se dopočítá, až bude známý průměr.';
       }
@@ -206,7 +209,8 @@
     }
 
     // Náčrt (i neúplný – neznámé jako „?")
-    const Ld = okNum(sol.L) && sol.L > 0 ? sol.L : 200;
+    lKnown = okNum(sol.L) && sol.L > 0;
+    const Ld = lKnown ? sol.L : 200;
     const stOf = (key) => isEdited(key) && okNum(k[key]) ? 'val' : okNum(sol[key]) ? 'calc' : 'empty';
     const rows = [];
     if (ok) r.rows.forEach((row, i) => { if (!row.outside) rows.push({ ...row, no: row.no || i + 1 }); });
@@ -368,7 +372,8 @@
     const side = z < geo.L / 2 ? 'A' : 'B';
     const depth = Math.round((side === 'A' ? z : geo.L - z) * 10) / 10;
     otevriOkno(e, {
-      label: 'Nové měřicí místo – hloubka', unit: 'mm', value: String(depth), choices: sideChoices(), choice: side,
+      label: 'Nové měřicí místo – hloubka', unit: 'mm', value: lKnown ? String(depth) : '',
+      hint: lKnown ? '' : 'Délka kužele zatím není známá – hloubku zadej ručně', choices: sideChoices(), choice: side,
       onCommit: (raw, ch) => {
         if (!raw) return;
         const row = ptRows().find((rr) => rr.querySelector('.kz-pt-d').value.trim() === '') || addPoint();
@@ -399,6 +404,15 @@
   $('refSide').addEventListener('change', update);
   ['es', 'ei'].forEach((id) => $(id).addEventListener('input', () => {
     $('iso').value = ''; $('es').classList.remove('computed'); $('ei').classList.remove('computed'); update();
+  }));
+  // Po dopsání úchylky: prázdné pole = 0, větší hodnota do horní úchylky (viditelně, jako SKICA)
+  ['es', 'ei'].forEach((id) => $(id).addEventListener('change', () => {
+    const a = $('es').value.trim(), b = $('ei').value.trim();
+    if (!a && !b) return;
+    const va = a ? num($('es')) : 0, vb = b ? num($('ei')) : 0;
+    if (!Number.isFinite(va) || !Number.isFinite(vb) || va >= vb) return;
+    $('es').value = trim0(vb); $('ei').value = trim0(va);
+    update();
   }));
   $('iso').addEventListener('input', () => { if (!$('iso').value.trim()) { $('es').value = ''; $('ei').value = ''; $('es').classList.remove('computed'); $('ei').classList.remove('computed'); } update(); });
   $('add').addEventListener('click', () => { const row = addPoint('', 'A'); jdiNa(row.querySelector('.kz-pt-d')); });
