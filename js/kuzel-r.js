@@ -13,7 +13,9 @@
   const NAME = { B: 'Vrch', A: 'Spodek' };
   const f3 = T.f3, t3 = (x) => f3(x).replace(/\.?0+$/, '') || '0';
   const num = (el) => { const s = el.value.trim(); if (!s) return null; const v = ev(s); return isFinite(v) ? v : NaN; };
-  const ncText = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/−/g, '-').replace(/Ø/g, '').toUpperCase();
+  // komentář do NC programu: jen ASCII (Sinumerik / CIMCO), bez diakritiky, velkými písmeny
+  const ncText = (s) => s.replace(/α/g, 'ALFA').replace(/°/g, ' ST').replace(/−/g, '-').replace(/Ø/g, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E\n]/g, '').replace(/ {2,}/g, ' ').replace(/ ,/g, ',').toUpperCase();
 
   /* ── HTML: přepínač Kužel / Přechod R + karta přechodu ── */
   const inp = (id, ph) => `<input type="text" inputmode="decimal" data-kr="${id}" placeholder="${ph}" autocomplete="off">`;

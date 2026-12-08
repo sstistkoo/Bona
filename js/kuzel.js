@@ -17,7 +17,9 @@
   const trim0 = (x) => T.f3(x).replace(/\.?0+$/, '') || '0';
   const okNum = (x) => x !== null && x !== undefined && Number.isFinite(x);
   const num = (el) => { const s = el.value.trim(); if (!s) return null; const v = ev(s); return isFinite(v) ? v : NaN; };
-  const ncText = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/−/g, '-').replace(/Ø/g, '').toUpperCase();
+  // komentář do NC programu: jen ASCII (Sinumerik / CIMCO), bez diakritiky, velkými písmeny
+  const ncText = (s) => s.replace(/α/g, 'ALFA').replace(/°/g, ' ST').replace(/−/g, '-').replace(/Ø/g, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E\n]/g, '').replace(/ {2,}/g, ' ').replace(/ ,/g, ',').toUpperCase();
 
   let kind = 'hole', bigSide = 'B';
   let cform = 'ratio';                            // ve kterém poli je ručně zadaná kuželovitost
@@ -422,7 +424,8 @@
   $('copync').addEventListener('click', () => kopiruj($('copync'), lastNc));
 
   /* ── Tabulky Morse / ISO ── */
-  const morse = [['MT0', 9.045, 6.401, 49.8], ['MT1', 12.065, 9.371, 53.5], ['MT2', 17.780, 14.533, 64.0], ['MT3', 23.825, 19.761, 80.5], ['MT4', 31.267, 25.908, 102.5], ['MT5', 44.399, 37.468, 129.5]];
+  // d dopočítané z D, L a normové kuželovitosti (MT0 1:19,212 · MT1 1:20,047 · MT2 1:20,020 · MT3 1:19,922 · MT4 1:19,254 · MT5 1:19,002)
+  const morse = [['MT0', 9.045, 6.453, 49.8], ['MT1', 12.065, 9.396, 53.5], ['MT2', 17.780, 14.583, 64.0], ['MT3', 23.825, 19.784, 80.5], ['MT4', 31.267, 25.943, 102.5], ['MT5', 44.399, 37.584, 129.5]];
   const metric = [['1:5', '5', 0], ['1:10', '10', 0], ['1:20 (metrický)', '20', 0], ['1:50', '50', 0], ['7:24 ISO 30', '7:24', 31.75], ['7:24 ISO 40', '7:24', 44.45], ['7:24 ISO 50', '7:24', 69.85]];
   $('tables').innerHTML =
     '<p class="lbl">Morse</p><div class="table-wrap"><table class="tbl click"><thead><tr><th></th><th>D</th><th>d</th><th>L</th><th>α</th></tr></thead><tbody>' +
